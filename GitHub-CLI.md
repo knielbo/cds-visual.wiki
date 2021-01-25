@@ -72,3 +72,6 @@ Creating, forking, cloning, and viewing repositories
 ```bash
 gh repo create
 ```
+
+## Acknowledgements ##
+Hacker Noon, @rushankhan 
