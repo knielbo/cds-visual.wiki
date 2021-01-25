@@ -74,4 +74,4 @@ gh repo create
 ```
 
 ## Acknowledgements ##
-Hacker Noon, @rushankhan 
+Hacker Noon & @rushankhan 
