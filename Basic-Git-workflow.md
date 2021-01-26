@@ -71,13 +71,13 @@ For example, say you had a directory with the filed `train_mdl.py` and then the 
 
 In the `.gitignore` file, first  would add `input.dat` then in the command prompt, run the following command:
 
-```
+```sh
 $ git rm --cached input.dat
 ```
 
 After running the command, you should see that `input.dat` is still in the directory, but running the following command, you would see that it is NOT being tracked by Git:
 
-```
+```bash
 $ git ls-tree -r master --name-only
 ```
 
@@ -91,7 +91,7 @@ Each commit also tells a little bit about what you just worked on. That's import
 
 As you are creating changes in a project, these are all unseated updates. With each commit there most likely will be additions, and there will also be deletions from time to time. To get a baring of the updates I have made, let's get the status.
 
-```
+```bash
 $ git status
 ```
     
@@ -99,25 +99,25 @@ This command will give you a list of all the updated, added and deleted files.
 
 To add files, you can add them individually or you can add all at once. From the root of the project you can use:
 
-```
+```bash
 $ git add .
 ```
  
 In order to remove deleted files from the version control, you can again either remove individually or from the root address them all like so:
 
-```
+```bash
 $ git add -u
 ```
 
 You can use the following command to address all additions and deletions. 
 
-```
+```bash
 $ git add --all
 ```
     
 All the preceding commands will stage the updates for commitment. If you run a `git status` at this point, you will see my updates presented differently, typically under the heading of `Changes to be committed:`. At this point, the changes are only staged and not yet committed to the branch. The next step is to commit with a message. To commit, I suggest that you use the following message template:
 
-```
+```bash
 $ git commit -m "<type>(<scope>): <subject>"
 ```
     
@@ -125,13 +125,13 @@ It is considered best to illustrate your comment in the tense that this will do 
 
 A bad subject example would be:
 
-```
+```bash
 $ git commit -m "fixed bug with login feature"
 ```
 
 A good subject example would be:
 
-```
+```bash
 $ git commit -m "update app config to address login bug" 
 ```
 
@@ -141,7 +141,7 @@ When working with feature branches on a team, it is typically not appropriate to
 
 To push the new feature branch to the remote repo, simply do the following: 
 
-```
+```bash
 $ git push origin some-feature-branch
 ```    
 
@@ -151,7 +151,7 @@ As far as Git is concerned, there is no real difference between `master` and a f
 
 There is a special case when working on a team and the feature branch being pushed is out of sync with the remote. To address this is pretty simple with the following command: 
 
-```
+```bash
 $ git pull origin some-feature-branch
 ``` 
 This will fetch and merge any changes on the remote repo into the local feature branch with all the changes addressing any issues with diffs in the branch's history, now allowing you to push. 
@@ -164,13 +164,13 @@ When you are creating the feature branch, this is all pretty simple. But when yo
 
 Your local `.git/` directory will, of course, manage all your local branches, but your local repo is not always aware of any remote branches. To see what knowledge your local branch has of the remote branch index, adding the `-r` flag to `git branch` will return a list.
 
-```
+```bash
 $ git branch -r
 ```
 
 To keep my local repo 100% in sync with deleted remote branches, you can use of this command:
 
-```
+```bash
 $ git fetch -p
 ```
     
@@ -184,7 +184,7 @@ By doing a `git branch` you will see a list of your local branches. By doing a `
 
 The process of making a remote branch a local branch to work on is easy, simply check out the branch.
 
-```
+```bash
 $ git checkout new-remote-feature-branch
 ```
     
@@ -198,7 +198,7 @@ When you have completed your update and prior to creating a pull request, you no
 
 It's here where there are two very different schools of thought. Some teams don't mind if you PULL the latest version from `master`, by simply doing the following. 
 
-```
+```bash
 $ git pull origin master
 ```
     
@@ -210,11 +210,11 @@ Rebasing a feature branch is not as scary as most make it seem. All a rebase rea
 
 To rebase your local feature branch off of the latest version of `master`, following these steps will be a guarantee every time. 
 
-```
+```bash
 $ git checkout master         /* ensure you are on the master branch
 $ git pull                                   /* pull the latest from the remote 
 $ git checkout some-feature-branch      /* checkout the feature branch
-$ git push origin som-feature-branch  /* update your copy in the repo
+$ git push origin some-feature-branch  /* update your copy in the repo
 $ git rebase master              /* rebase on the master branch
 $ git push origin some-feature-branch --force   /* force update the remote
 ````
@@ -282,13 +282,13 @@ There are some steps in there that we should just be doing all the time. What ab
 
 Using Git and Bash is like using a zipper and pants. They just go together. Creating a Bash alias is extremely simple. From your Terminal, enter
 
+```bash
+$ nano ~/.bashrc
 ```
-$ open ~/.bash_profile
-```
-    
-This will open a hidden file in a default text editor. If you have a shortcut command for opening in an editor like Sublime Text or VS Code, use that to open the file. In the file add the following:
 
-```
+This will open a hidden file in a GNU nano. If you have a shortcut command for opening in an editor like Sublime Text or VS Code, use that to open the file. In the file add the following:
+
+```bash
 alias refresh="git checkout master && git pull && git fetch -p"
 ``` 
 
